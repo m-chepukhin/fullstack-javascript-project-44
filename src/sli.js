@@ -1,8 +1,9 @@
 import readline from "readline-sync";
 
-const askUserName = (userName) => {
-  const askName = readline.question("Your answer: ");
+const askUserName = (welcomeWord = "Your answer: ") => {
+  const askName = readline.question(welcomeWord);
   console.log(`Hello, ${askName}!`);
 };
 
-export default askUserName;
+
+export { askUserName };
