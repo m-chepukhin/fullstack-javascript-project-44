@@ -23,12 +23,17 @@ const isSumCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
 const isSubstractionCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
   Number(userAnswer) === firstRandomInteger - secondRandomInteger;
 
-// const isMultiplicationCorrect = (userAnswer) => userAnswer === firstRandomInteger * secondRandomInteger;
+const isMultiplicationCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
+  Number(userAnswer) === firstRandomInteger * secondRandomInteger;
+
+let userAnswer = "";
+let firstRandomInteger = getRandomInt(99);
+let secondRandomInteger = getRandomInt(99);
 
 const calculateSum = () => {
-  let userAnswer = "";
-  let firstRandomInteger = getRandomInt(99);
-  let secondRandomInteger = getRandomInt(99);
+    userAnswer = "";
+    firstRandomInteger = getRandomInt(99);
+    secondRandomInteger = getRandomInt(99);
 
   const correctSum = (firstRandomInteger, secondRandomInteger) => {
     return firstRandomInteger + secondRandomInteger;
@@ -46,13 +51,12 @@ const calculateSum = () => {
     console.log(`Let's try again, ${userName}!`);
     return;
   }
-  console.log(`Congratulations, ${userName}!`);
 };
 
 const calculateSubstraction = () => {
-  let userAnswer = "";
-  let firstRandomInteger = getRandomInt(99);
-  let secondRandomInteger = getRandomInt(99);
+    userAnswer = "";
+    firstRandomInteger = getRandomInt(99);
+    secondRandomInteger = getRandomInt(99);
 
   const correctSubstraction = (firstRandomInteger, secondRandomInteger) => {
     return firstRandomInteger - secondRandomInteger;
@@ -70,8 +74,32 @@ const calculateSubstraction = () => {
     console.log(`Let's try again, ${userName}!`);
     return;
   }
+};
+
+const calculateMultiplication = () => {
+    userAnswer = "";
+    firstRandomInteger = getRandomInt(99);
+    secondRandomInteger = getRandomInt(99);
+
+  const correctMultiplication = (firstRandomInteger, secondRandomInteger) => {
+    return firstRandomInteger * secondRandomInteger;
+  };
+
+  console.log(`Question: ${firstRandomInteger} * ${secondRandomInteger}`);
+  userAnswer = askUser();
+
+  if (isMultiplicationCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
+    console.log("Correct!");
+  } else {
+    console.log(
+      `'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctMultiplication(firstRandomInteger, secondRandomInteger)}'.`,
+    );
+    console.log(`Let's try again, ${userName}!`);
+    return;
+  }
   console.log(`Congratulations, ${userName}!`);
 };
 
 calculateSum();
 calculateSubstraction();
+calculateMultiplication();
