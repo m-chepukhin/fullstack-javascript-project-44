@@ -44,23 +44,6 @@ const isEven = () => {
     }
   }
 
-  // for (let i = 1; i < 4; i += 1) {
-  //   if (isEvenRandomInteger(randomInteger) === true && userAnswer === "yes") {
-  //     console.log("Correct!");
-  //     randomInteger = getRandomInt(99);
-  //     console.log(`Question: ${randomInteger}`);
-  //     askUser();
-  //   } else if (isEvenRandomInteger(randomInteger) === false && userAnswer === "no") {
-  //     console.log("Correct!");
-  //     randomInteger = getRandomInt(99);
-  //     console.log(`Question: ${randomInteger}`);
-  //     askUser();
-  //   } else {
-  //     let reverseUserAnswer = (userAnswer) => (userAnswer === "yes" ? "no" : "yes");
-  //     return `'${userAnswer}' is the wrong answer ;(. The correct answer was '${reverseUserAnswer}'.\nLet's try again, ${userName}`;
-  //   }
-  // }
-
   console.log(`Congratulations, ${userName}!`);
 };
 
