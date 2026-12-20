@@ -1,9 +1,9 @@
 import readline from "readline-sync";
 
 const askUserName = (welcomeWord = "May I have your name? ") => {
-  const userName = readline.question(welcomeWord);
-  console.log(`Hello, ${userName}!`);
-  return userName;
+    let userName = readline.question(welcomeWord);
+    console.log(`Hello, ${userName}!`);
+    return userName;
 };
 
 const getRandomInt = (max = 99) => {
@@ -30,7 +30,7 @@ let secondRandomInteger = getRandomInt(99);
 let sumResult = "";
 let substractionResult = "";
 
-const calculateSum = () => {
+const calculateSum = (userName) => {
   userAnswer = "";
   firstRandomInteger = getRandomInt(99);
   secondRandomInteger = getRandomInt(99);
@@ -57,7 +57,7 @@ const calculateSum = () => {
 
 const goToSubstraction = sumResult === "Correct!" ? calculateSubstraction() : '';
 
-const calculateSubstraction = () => {
+const calculateSubstraction = (userName) => {
   userAnswer = "";
   firstRandomInteger = getRandomInt(99);
   secondRandomInteger = getRandomInt(99);
@@ -84,10 +84,10 @@ const calculateSubstraction = () => {
 
 const goToMultiplication = substractionResult === "Correct!" ? calculateMultiplication() : '';
 
-const calculateMultiplication = () => {
+const calculateMultiplication = (userName) => {
   userAnswer = "";
-  firstRandomInteger = getRandomInt(99);
-  secondRandomInteger = getRandomInt(99);
+  firstRandomInteger = getRandomInt(9);
+  secondRandomInteger = getRandomInt(9);
 
   const correctMultiplication = (firstRandomInteger, secondRandomInteger) => {
     return firstRandomInteger * secondRandomInteger;

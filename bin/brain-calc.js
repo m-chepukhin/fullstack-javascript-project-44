@@ -4,14 +4,12 @@ import { askUserName, getRandomInt, askUser, isSumCorrect, isMultiplicationCorre
 
 console.log("Welcome to the Brain Games!");
 
-let userName = '';
-askUserName("May I have your name? ");
-console.log(userName);
+const userName = askUserName();
 
 console.log("What is the result of the expression?");
 
-calculateSum();
+calculateSum(userName);
 
-const goToSubstraction = sumResult === "Correct!" ? calculateSubstraction() : '';
+const goToSubstraction = sumResult === "Correct!" ? calculateSubstraction(userName) : '';
 
-const goToMultiplication = substractionResult === "Correct!" ? calculateMultiplication() : '';
+const goToMultiplication = substractionResult === "Correct!" ? calculateMultiplication(userName) : '';
