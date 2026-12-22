@@ -9,7 +9,7 @@
             "type": "node",
             "name": "Run Current File",
             "request": "launch",
-            "program": "${workspaceFolder}/bin/brain-calc.js"
+            "program": "${workspaceFolder}/bin/brain-gcd.js"
         }
     ]
 }

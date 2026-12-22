@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+    #!/usr/bin/env node
 import readline from "readline-sync";
 import { askUserName, getRandomInt, askUser, isSumCorrect, isMultiplicationCorrect, isSubstractionCorrect, calculateSum, calculateSubstraction, calculateMultiplication, sumResult, substractionResult } from "../src/index.js";
 

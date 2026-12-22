@@ -1,9 +1,9 @@
 import readline from "readline-sync";
 
 const askUserName = (welcomeWord = "May I have your name? ") => {
-    let userName = readline.question(welcomeWord);
-    console.log(`Hello, ${userName}!`);
-    return userName;
+  let userName = readline.question(welcomeWord);
+  console.log(`Hello, ${userName}!`);
+  return userName;
 };
 
 const getRandomInt = (max = 99) => {
@@ -23,6 +23,9 @@ const isSubstractionCorrect = (userAnswer, firstRandomInteger, secondRandomInteg
 
 const isMultiplicationCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
   Number(userAnswer) === firstRandomInteger * secondRandomInteger;
+
+const isGCDCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
+  Number(userAnswer) === gcd(firstRandomInteger, secondRandomInteger);
 
 let userAnswer = "";
 let firstRandomInteger = getRandomInt(99);
@@ -52,16 +55,16 @@ const calculateSum = (userName) => {
     );
     console.log(`Let's try again, ${userName}!`);
     return;
-}
+  }
 };
 
-const goToSubstraction = sumResult === "Correct!" ? calculateSubstraction() : '';
+const goToSubstraction = sumResult === "Correct!" ? calculateSubstraction() : "";
 
 const calculateSubstraction = (userName) => {
   userAnswer = "";
   firstRandomInteger = getRandomInt(99);
   secondRandomInteger = getRandomInt(99);
-  
+
   const correctSubstraction = (firstRandomInteger, secondRandomInteger) => {
     return firstRandomInteger - secondRandomInteger;
   };
@@ -82,7 +85,7 @@ const calculateSubstraction = (userName) => {
   }
 };
 
-const goToMultiplication = substractionResult === "Correct!" ? calculateMultiplication() : '';
+const goToMultiplication = substractionResult === "Correct!" ? calculateMultiplication() : "";
 
 const calculateMultiplication = (userName) => {
   userAnswer = "";
@@ -108,5 +111,59 @@ const calculateMultiplication = (userName) => {
   console.log(`Congratulations, ${userName}!`);
 };
 
+const gcd = (firstRandomInteger, secondRandomInteger) => {
+  let firstInteger = Math.abs(firstRandomInteger);
+  let secondInteger = Math.abs(secondRandomInteger);
+  while (secondInteger !== 0) {
+    let temp = secondInteger;
+    secondInteger = firstInteger % secondInteger;
+    firstInteger = temp;
+  }
+  return firstInteger;
+};
 
-export { askUserName, getRandomInt, askUser, isSumCorrect, isMultiplicationCorrect, isSubstractionCorrect, calculateSum, calculateSubstraction, calculateMultiplication, sumResult, substractionResult };
+const calculateGCD = (userName) => {
+  userAnswer = "";
+  firstRandomInteger = getRandomInt(9);
+  secondRandomInteger = getRandomInt(9);
+  
+  const correctGCD = (firstRandomInteger, secondRandomInteger) => gcd(firstRandomInteger, secondRandomInteger);
+
+  const REPEAT_COUNT = 3;
+
+  for (let i = 0; i < REPEAT_COUNT; i += 1) {
+    console.log(`Question: ${firstRandomInteger} ${secondRandomInteger}`);
+    userAnswer = askUser();
+    gcd(firstRandomInteger, secondRandomInteger);
+
+    if (isGCDCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
+      console.log("Correct!");
+      firstRandomInteger = getRandomInt(9);
+      secondRandomInteger = getRandomInt(9);
+      correctGCD(firstRandomInteger, secondRandomInteger);
+    } else {
+      console.log(
+        `'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctGCD(firstRandomInteger, secondRandomInteger)}'.`,
+      );
+      console.log(`Let's try again, ${userName}!`);
+      return;
+    }
+  }
+  console.log(`Congratulations, ${userName}!`);
+};
+
+export {
+  askUserName,
+  getRandomInt,
+  askUser,
+  isSumCorrect,
+  isMultiplicationCorrect,
+  isSubstractionCorrect,
+  calculateSum,
+  calculateSubstraction,
+  calculateMultiplication,
+  sumResult,
+  substractionResult,
+  gcd,
+  calculateGCD
+};
