@@ -10,6 +10,10 @@ const getRandomInt = (max = 99) => {
   return Math.floor(Math.random() * max);
 };
 
+function getRandomArbitrary(min = 5, max = 11) {
+  return Math.floor(Math.random() * (max - min) + min);
+};
+
 const askUser = () => {
   const answer = readline.question("Your answer: ");
   return answer;
@@ -32,6 +36,7 @@ let firstRandomInteger = getRandomInt(99);
 let secondRandomInteger = getRandomInt(99);
 let sumResult = "";
 let substractionResult = "";
+let REPEAT_COUNT = 3;
 
 const calculateSum = (userName) => {
   userAnswer = "";
@@ -126,10 +131,11 @@ const calculateGCD = (userName) => {
   userAnswer = "";
   firstRandomInteger = getRandomInt(9);
   secondRandomInteger = getRandomInt(9);
-  
-  const correctGCD = (firstRandomInteger, secondRandomInteger) => gcd(firstRandomInteger, secondRandomInteger);
 
-  const REPEAT_COUNT = 3;
+  const correctGCD = (firstRandomInteger, secondRandomInteger) =>
+    gcd(firstRandomInteger, secondRandomInteger);
+
+  REPEAT_COUNT = 3;
 
   for (let i = 0; i < REPEAT_COUNT; i += 1) {
     console.log(`Question: ${firstRandomInteger} ${secondRandomInteger}`);
@@ -152,6 +158,19 @@ const calculateGCD = (userName) => {
   console.log(`Congratulations, ${userName}!`);
 };
 
+const currentElementOfProgression = (start, index, step) => start + index * step;
+
+const addProgression = (userName) => {
+  userAnswer = "";
+  REPEAT_COUNT = getRandomArbitrary(5, 10);
+  let resultProgression = "";
+  for (let i = 0; i <= REPEAT_COUNT; i += 1) {
+    resultProgression = `${resultProgression} ${getRandomInt(99)}`; 
+  }
+
+  console.log(`Question: ${resultProgression}`);
+};
+
 export {
   askUserName,
   getRandomInt,
@@ -165,5 +184,7 @@ export {
   sumResult,
   substractionResult,
   gcd,
-  calculateGCD
+  calculateGCD,
+  addProgression,
+  getRandomArbitrary
 };
