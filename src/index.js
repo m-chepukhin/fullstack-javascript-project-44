@@ -163,9 +163,19 @@ const currentElementOfProgression = (start, index, step) => start + index * step
 const addProgression = (userName) => {
   userAnswer = "";
   REPEAT_COUNT = getRandomArbitrary(5, 10);
-  let resultProgression = "";
-  for (let i = 0; i <= REPEAT_COUNT; i += 1) {
-    resultProgression = `${resultProgression} ${getRandomInt(99)}`; 
+  const firstIntegerOfProgression = getRandomInt(9);
+  const stepOfProgression = getRandomInt(20);
+  let index = 0;
+  let randomIndex = getRandomInt(REPEAT_COUNT);
+
+  let resultProgression = `${currentElementOfProgression(firstIntegerOfProgression, index, stepOfProgression)}`;
+  for (index = 1; index <= REPEAT_COUNT; index += 1) {
+    
+    if (randomIndex === index) {
+      resultProgression = `${resultProgression} ..`;
+    } else {
+    resultProgression = `${resultProgression} ${currentElementOfProgression(firstIntegerOfProgression, index, stepOfProgression)}`; 
+  }
   }
 
   console.log(`Question: ${resultProgression}`);
