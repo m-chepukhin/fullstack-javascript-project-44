@@ -1,15 +1,15 @@
-    #!/usr/bin/env node
-import readline from "readline-sync";
-import { askUserName, getRandomInt, askUser, isSumCorrect, isMultiplicationCorrect, isSubstractionCorrect, calculateSum, calculateSubstraction, calculateMultiplication, sumResult, substractionResult } from "../src/index.js";
+#!/usr/bin/env node
+import { askUserName } from "../src/index.js";
+import { calculateSum, calculateSubstraction, calculateMultiplication } from "../src/games/brain-calc-core.js"
 
 console.log("Welcome to the Brain Games!");
 
 const userName = askUserName();
+let substractionResult = '';
+let sumResult = '';
 
 console.log("What is the result of the expression?");
 
-calculateSum(userName);
-
-const goToSubstraction = sumResult === "Correct!" ? calculateSubstraction(userName) : '';
-
-const goToMultiplication = substractionResult === "Correct!" ? calculateMultiplication(userName) : '';
+sumResult = calculateSum(userName);
+substractionResult = calculateSubstraction(userName, sumResult);
+calculateMultiplication(userName, substractionResult);

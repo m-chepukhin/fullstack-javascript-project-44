@@ -9,7 +9,7 @@
             "type": "node",
             "name": "Run Current File",
             "request": "launch",
-            "program": "${workspaceFolder}/bin/brain-progression.js"
+            "program": "${workspaceFolder}/src/games/brain-calc-core.js"
         }
     ]
 }
