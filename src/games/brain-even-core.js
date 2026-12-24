@@ -1,20 +1,20 @@
-import readline from "readline-sync";
-import { getRandomInt } from "../index.js";
+import { askUser, askUserName, getRandomInt } from "../index.js";
 
 const isEvenRandomInteger = (integer) => integer % 2 === 0;
-
-const askUser = () => {
-  const answer = readline.question("Your answer: ");
-  return answer;
-};
 
 const isEvenUserAnswer = (userAnswer) => userAnswer === "yes";
 const reverseUserAnswer = (userAnswer) => (userAnswer === "yes" ? "no" : "yes"); 
 
-const isEven = (userName) => {
+const isEven = () => {
   const REPEAT_COUNT = 3;
   let userAnswer = "";
   let randomInteger = getRandomInt(99);
+
+  console.log("Welcome to the Brain Games!");
+
+  const userName = askUserName();
+
+  console.log('Answer "yes" if the number is even, otherwise answer "no".');
   
   for (let i = 0; i < REPEAT_COUNT; i += 1) {
     console.log(`Question: ${randomInteger}`);
