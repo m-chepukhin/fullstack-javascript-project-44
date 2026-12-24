@@ -19,59 +19,8 @@ const askUser = () => {
   return answer;
 };
 
-const isGCDCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
-  Number(userAnswer) === gcd(firstRandomInteger, secondRandomInteger);
-
 const correctHiddenInteger = (userAnswer, hiddenInteger) =>
   Number(userAnswer) === hiddenInteger;
-
-let userAnswer = "";
-let firstRandomInteger = getRandomInt(99);
-let secondRandomInteger = getRandomInt(99);
-let substractionResult = "";
-let REPEAT_COUNT = 3;
-
-const gcd = (firstRandomInteger, secondRandomInteger) => {
-  let firstInteger = Math.abs(firstRandomInteger);
-  let secondInteger = Math.abs(secondRandomInteger);
-  while (secondInteger !== 0) {
-    let temp = secondInteger;
-    secondInteger = firstInteger % secondInteger;
-    firstInteger = temp;
-  }
-  return firstInteger;
-};
-
-const calculateGCD = (userName) => {
-  userAnswer = "";
-  firstRandomInteger = getRandomInt(9);
-  secondRandomInteger = getRandomInt(9);
-
-  const correctGCD = (firstRandomInteger, secondRandomInteger) =>
-    gcd(firstRandomInteger, secondRandomInteger);
-
-  REPEAT_COUNT = 3;
-
-  for (let i = 0; i < REPEAT_COUNT; i += 1) {
-    console.log(`Question: ${firstRandomInteger} ${secondRandomInteger}`);
-    userAnswer = askUser();
-    gcd(firstRandomInteger, secondRandomInteger);
-
-    if (isGCDCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
-      console.log("Correct!");
-      firstRandomInteger = getRandomInt(9);
-      secondRandomInteger = getRandomInt(9);
-      correctGCD(firstRandomInteger, secondRandomInteger);
-    } else {
-      console.log(
-        `'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctGCD(firstRandomInteger, secondRandomInteger)}'.`,
-      );
-      console.log(`Let's try again, ${userName}!`);
-      return;
-    }
-  }
-  console.log(`Congratulations, ${userName}!`);
-};
 
 const currentElementOfProgression = (start, index, step) => start + index * step;
 
@@ -140,8 +89,6 @@ export {
   askUserName,
   getRandomInt,
   askUser,
-  gcd,
-  calculateGCD,
   addProgression,
   getRandomArbitrary
 };

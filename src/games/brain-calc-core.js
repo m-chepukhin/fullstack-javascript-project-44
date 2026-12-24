@@ -1,5 +1,4 @@
-import readline from "readline-sync";
-import { askUserName, askUser, getRandomInt } from "../index.js";
+import { askUser, getRandomInt } from "../index.js";
 
 const isSumCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
   Number(userAnswer) === firstRandomInteger + secondRandomInteger;

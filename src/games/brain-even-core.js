@@ -1,5 +1,5 @@
 import readline from "readline-sync";
-import { askUserName, getRandomInt } from "../index.js";
+import { getRandomInt } from "../index.js";
 
 const isEvenRandomInteger = (integer) => integer % 2 === 0;
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import readline from "readline-sync";
-import { askUserName, getRandomInt, askUser, calculateGCD, gcd } from "../src/index.js";
+import { askUserName } from "../src/index.js";
+import { calculateGCD } from "../src/games/brain-gcd-core.js";
 
 console.log("Welcome to the Brain Games!");
 

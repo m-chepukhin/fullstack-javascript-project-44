@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import readline from "readline-sync";
 import { askUserName } from "../src/index.js";
 import { isEven } from "../src/games/brain-even-core.js"
 
