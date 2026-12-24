@@ -13,7 +13,6 @@ const calculateSum = () => {
   let userAnswer = "";
   let firstRandomInteger = getRandomInt(99);
   let secondRandomInteger = getRandomInt(99);
-  let sumResult = "";
 
   const correctSum = (firstRandomInteger, secondRandomInteger) => {
     return firstRandomInteger + secondRandomInteger;
@@ -34,7 +33,6 @@ const calculateSubstraction = () => {
   let userAnswer = "";
   let firstRandomInteger = getRandomInt(99);
   let secondRandomInteger = getRandomInt(99);
-  let substractionResult = "";
 
   const correctSubstraction = (firstRandomInteger, secondRandomInteger) => {
     return firstRandomInteger - secondRandomInteger;
@@ -78,14 +76,9 @@ const brainCalc = () => {
 
   console.log("What is the result of the expression?");
 
-  if (!calculateSum())
-    return console.log(`Let's try again, ${userName}!`);
-  if (!calculateSubstraction()) return console.log(
-      `'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctSubstraction(firstRandomInteger, secondRandomInteger)}'.\nLet's try again, ${userName}!`,
-    );
-  if (!calculateMultiplication()) return console.log(
-      `'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctMultiplication(firstRandomInteger, secondRandomInteger)}'.\nLet's try again, ${userName}!`,
-    );
+  if (!calculateSum()) return console.log(`Let's try again, ${userName}!`);
+  if (!calculateSubstraction()) return console.log(`Let's try again, ${userName}!`);
+  if (!calculateMultiplication()) return console.log(`Let's try again, ${userName}!`);
   
   console.log(`Congratulations, ${userName}!`);
 };
