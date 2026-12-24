@@ -1,4 +1,5 @@
-import { askUser, askUserName, getRandomInt } from "../index.js";
+import { askUser, getRandomInt } from "../index.js";
+import { askUserName } from "../cli.js";
 
 const isEvenRandomInteger = (integer) => integer % 2 === 0;
 

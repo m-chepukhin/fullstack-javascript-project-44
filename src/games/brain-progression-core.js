@@ -1,4 +1,5 @@
-import { askUserName, askUser, getRandomInt, getRandomArbitrary } from "../index.js";
+import { askUser, getRandomInt, getRandomArbitrary } from "../index.js";
+import { askUserName } from "../cli.js";
 
 const currentElementOfProgression = (start, index, step) => start + index * step;
 

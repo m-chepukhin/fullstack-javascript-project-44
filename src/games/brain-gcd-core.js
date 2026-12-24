@@ -1,4 +1,5 @@
-import { askUserName, askUser, getRandomInt } from "../index.js";
+import { askUser, getRandomInt } from "../index.js";
+import { askUserName } from "../cli.js";
 
 const isGCDCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
   Number(userAnswer) === gcd(firstRandomInteger, secondRandomInteger);

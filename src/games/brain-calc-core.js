@@ -1,4 +1,5 @@
-import { askUser, askUserName, getRandomInt } from "../index.js";
+import { askUser, getRandomInt } from "../index.js";
+import { askUserName } from "../cli.js";
 
 const isSumCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
   Number(userAnswer) === firstRandomInteger + secondRandomInteger;

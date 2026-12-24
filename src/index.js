@@ -1,11 +1,5 @@
 import readline from "readline-sync";
 
-const askUserName = (welcomeWord = "May I have your name? ") => {
-  let userName = readline.question(welcomeWord);
-  console.log(`Hello, ${userName}!`);
-  return userName;
-};
-
 const getRandomInt = (max = 99) => {
   return Math.floor(Math.random() * max);
 };
@@ -20,7 +14,6 @@ const askUser = () => {
 };
 
 export {
-  askUserName,
   getRandomInt,
   askUser,
   getRandomArbitrary
