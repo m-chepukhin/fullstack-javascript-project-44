@@ -1,4 +1,4 @@
-import { askUser, getRandomInt  } from "../index.js";
+import { askUserName, askUser, getRandomInt } from "../index.js";
 
 const isGCDCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
   Number(userAnswer) === gcd(firstRandomInteger, secondRandomInteger);
@@ -19,7 +19,14 @@ const gcd = (firstRandomInteger, secondRandomInteger) => {
   return firstInteger;
 };
 
-const calculateGCD = (userName) => {
+const calculateGCD = () => {
+    
+  console.log("Welcome to the Brain Games!");
+
+  const userName = askUserName();
+
+  console.log("Find the greatest common divisor of given numbers.");
+
   userAnswer = "";
   firstRandomInteger = getRandomInt(9);
   secondRandomInteger = getRandomInt(9);
