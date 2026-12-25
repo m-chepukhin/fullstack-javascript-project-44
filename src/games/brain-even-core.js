@@ -8,22 +8,20 @@ const isRightAnswer = (integer, userAnswer) => isEvenRandomInteger(integer) === 
 
 
 const isEven = () => {
-  let userAnswer = "";
-  let randomInteger = getRandomInt(99);
-
+  
   console.log("Welcome to the Brain Games!");
-
+  
   const userName = askUserName();
-
+  
   console.log('Answer "yes" if the number is even, otherwise answer "no".');
-
+  
   for (let i = 0; i < REPEAT_COUNT; i += 1) {
+    const randomInteger = getRandomInt(99);
     console.log(`Question: ${randomInteger}`);
-    userAnswer = askUser();
+    const userAnswer = askUser();
 
     if (isRightAnswer(randomInteger, userAnswer)) {
       console.log("Correct!");
-      randomInteger = getRandomInt(99);
     } else {
       console.log(`'${userAnswer}' is the wrong answer ;(. The correct answer was '${isEvenRandomInteger(randomInteger)}'.`);
       console.log(`Let's try again, ${userName}!`);
