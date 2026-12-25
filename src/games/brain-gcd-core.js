@@ -21,7 +21,6 @@ const gcd = (firstRandomInteger, secondRandomInteger) => {
 };
 
 const calculateGCD = () => {
-    
   console.log("Welcome to the Brain Games!");
 
   const userName = askUserName();

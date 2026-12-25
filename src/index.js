@@ -13,8 +13,4 @@ const askUser = () => {
   return answer;
 };
 
-export {
-  getRandomInt,
-  askUser,
-  getRandomArbitrary
-};
+export { getRandomInt, askUser, getRandomArbitrary };

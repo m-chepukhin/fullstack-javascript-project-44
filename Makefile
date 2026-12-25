@@ -7,8 +7,8 @@ brain-games:
 publish:
 	npm publish --dry-run
 
-make lint:
+lint:
 	npx oxlint && npx oxfmt --check
 
-make lint-fix:
+lint-fix:
 	npx oxfmt && npx oxlint --fix

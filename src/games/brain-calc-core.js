@@ -12,8 +12,8 @@ const isMultiplicationCorrect = (userAnswer, firstRandomInteger, secondRandomInt
 
 const calculateSum = () => {
   let userAnswer = "";
-  let firstRandomInteger = getRandomInt(99);
-  let secondRandomInteger = getRandomInt(99);
+  let firstRandomInteger = getRandomInt(9);
+  let secondRandomInteger = getRandomInt(9);
 
   const correctSum = (firstRandomInteger, secondRandomInteger) => {
     return firstRandomInteger + secondRandomInteger;
@@ -26,14 +26,16 @@ const calculateSum = () => {
     console.log("Correct!");
     return true;
   } else {
-    return console.log(`'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctSum(firstRandomInteger, secondRandomInteger)}'.`);
+    return console.log(
+      `'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctSum(firstRandomInteger, secondRandomInteger)}'.`,
+    );
   }
 };
 
 const calculateSubstraction = () => {
   let userAnswer = "";
-  let firstRandomInteger = getRandomInt(99);
-  let secondRandomInteger = getRandomInt(99);
+  let firstRandomInteger = getRandomInt(9);
+  let secondRandomInteger = getRandomInt(9);
 
   const correctSubstraction = (firstRandomInteger, secondRandomInteger) => {
     return firstRandomInteger - secondRandomInteger;
@@ -46,29 +48,33 @@ const calculateSubstraction = () => {
     console.log("Correct!");
     return true;
   } else {
-    return console.log(`'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctSubstraction(firstRandomInteger, secondRandomInteger)}'.`);
+    return console.log(
+      `'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctSubstraction(firstRandomInteger, secondRandomInteger)}'.`,
+    );
   }
 };
 
 const calculateMultiplication = () => {
-      let userAnswer = "";
-      let firstRandomInteger = getRandomInt(9);
-      let secondRandomInteger = getRandomInt(9);
+  let userAnswer = "";
+  let firstRandomInteger = getRandomInt(9);
+  let secondRandomInteger = getRandomInt(9);
 
-      const correctMultiplication = (firstRandomInteger, secondRandomInteger) => {
-        return firstRandomInteger * secondRandomInteger;
-      };
+  const correctMultiplication = (firstRandomInteger, secondRandomInteger) => {
+    return firstRandomInteger * secondRandomInteger;
+  };
 
-      console.log(`Question: ${firstRandomInteger} * ${secondRandomInteger}`);
-      userAnswer = askUser();
+  console.log(`Question: ${firstRandomInteger} * ${secondRandomInteger}`);
+  userAnswer = askUser();
 
-      if (isMultiplicationCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
-        console.log("Correct!");
-        return true;
-      } else {
-        return console.log(`'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctMultiplication(firstRandomInteger, secondRandomInteger)}'.`);
-      }
-    };
+  if (isMultiplicationCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
+    console.log("Correct!");
+    return true;
+  } else {
+    return console.log(
+      `'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctMultiplication(firstRandomInteger, secondRandomInteger)}'.`,
+    );
+  }
+};
 
 const brainCalc = () => {
   console.log("Welcome to the Brain Games!");
@@ -80,7 +86,7 @@ const brainCalc = () => {
   if (!calculateSum()) return console.log(`Let's try again, ${userName}!`);
   if (!calculateSubstraction()) return console.log(`Let's try again, ${userName}!`);
   if (!calculateMultiplication()) return console.log(`Let's try again, ${userName}!`);
-  
+
   console.log(`Congratulations, ${userName}!`);
 };
 

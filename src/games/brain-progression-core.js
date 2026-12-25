@@ -37,7 +37,9 @@ const addProgression = () => {
     console.log("Correct!");
     return true;
   } else {
-    return console.log(`'${userAnswer}' is the wrong answer ;(. The correct answer was '${hiddenInteger.toString()}'.`);
+    return console.log(
+      `'${userAnswer}' is the wrong answer ;(. The correct answer was '${hiddenInteger.toString()}'.`,
+    );
   }
 };
 
