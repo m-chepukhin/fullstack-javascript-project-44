@@ -39,17 +39,13 @@ const calculateGCD = () => {
   for (let i = 0; i < REPEAT_COUNT; i += 1) {
     console.log(`Question: ${firstRandomInteger} ${secondRandomInteger}`);
     userAnswer = askUser();
-    gcd(firstRandomInteger, secondRandomInteger);
 
     if (isGCDCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
       console.log("Correct!");
       firstRandomInteger = getRandomInt(9);
       secondRandomInteger = getRandomInt(9);
-      correctGCD(firstRandomInteger, secondRandomInteger);
     } else {
-      console.log(
-        `'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctGCD(firstRandomInteger, secondRandomInteger)}'.`,
-      );
+      console.log(`'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctGCD(firstRandomInteger, secondRandomInteger)}'.`);
       console.log(`Let's try again, ${userName}!`);
       return;
     }
