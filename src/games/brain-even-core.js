@@ -3,18 +3,16 @@ import { askUserName } from "../cli.js";
 
 const REPEAT_COUNT = 3; //количество вопросов в игре
 
-const isEvenRandomInteger = (integer) => integer % 2 === 0 ? "yes" : "no";
+const isEvenRandomInteger = (integer) => (integer % 2 === 0 ? "yes" : "no");
 const isRightAnswer = (integer, userAnswer) => isEvenRandomInteger(integer) === userAnswer;
 
-
 const isEven = () => {
-  
   console.log("Welcome to the Brain Games!");
-  
+
   const userName = askUserName();
-  
+
   console.log('Answer "yes" if the number is even, otherwise answer "no".');
-  
+
   for (let i = 0; i < REPEAT_COUNT; i += 1) {
     const randomInteger = getRandomInt(99);
     console.log(`Question: ${randomInteger}`);
@@ -23,7 +21,9 @@ const isEven = () => {
     if (isRightAnswer(randomInteger, userAnswer)) {
       console.log("Correct!");
     } else {
-      console.log(`'${userAnswer}' is the wrong answer ;(. The correct answer was '${isEvenRandomInteger(randomInteger)}'.`);
+      console.log(
+        `'${userAnswer}' is the wrong answer ;(. The correct answer was '${isEvenRandomInteger(randomInteger)}'.`,
+      );
       console.log(`Let's try again, ${userName}!`);
       return;
     }

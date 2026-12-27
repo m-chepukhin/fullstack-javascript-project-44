@@ -45,7 +45,9 @@ const calculateGCD = () => {
       firstRandomInteger = getRandomInt(9);
       secondRandomInteger = getRandomInt(9);
     } else {
-      console.log(`'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctGCD(firstRandomInteger, secondRandomInteger)}'.`);
+      console.log(
+        `'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctGCD(firstRandomInteger, secondRandomInteger)}'.`,
+      );
       console.log(`Let's try again, ${userName}!`);
       return;
     }
