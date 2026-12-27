@@ -3,7 +3,8 @@ import {
   greetingUserName,
   errorReport,
   congrats,
-  questionAndAnswer
+  questionAndAnswer,
+  correctReport
 } from "../index.js";
 
 const isSumCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
@@ -27,7 +28,7 @@ const calculateSum = () => {
   userAnswer = questionAndAnswer(`${firstRandomInteger} + ${secondRandomInteger}`);
 
   if (isSumCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
-    console.log("Correct!");
+    correctReport();
     return true;
   } else {
     return console.log(
@@ -48,7 +49,7 @@ const calculateSubstraction = () => {
   userAnswer = questionAndAnswer(`${firstRandomInteger} - ${secondRandomInteger}`);
 
   if (isSubstractionCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
-    console.log("Correct!");
+    correctReport();
     return true;
   } else {
     return console.log(
@@ -69,7 +70,7 @@ const calculateMultiplication = () => {
   userAnswer = questionAndAnswer(`${firstRandomInteger} * ${secondRandomInteger}`);
 
   if (isMultiplicationCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
-    console.log("Correct!");
+    correctReport();
     return true;
   } else {
     return console.log(

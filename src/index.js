@@ -22,14 +22,18 @@ const errorReport = (userName) => {
   console.log(`Let's try again, ${userName}!`);
 };
 
+const correctReport = () => {
+  console.log("Correct!");
+};
+
 const congrats = (userName) => {
   console.log(`Congratulations, ${userName}!`);
 };
 
 const questionAndAnswer = (question) => {
-console.log(`Question: ${question}`);
-const userAnswer = askUser();
-return userAnswer;
+  console.log(`Question: ${question}`);
+  const userAnswer = askUser();
+  return userAnswer;
 };
 
-export { getRandomInt, askUser, greetingUserName, errorReport, congrats, questionAndAnswer };
+export { getRandomInt, askUser, greetingUserName, errorReport, congrats, questionAndAnswer, correctReport };

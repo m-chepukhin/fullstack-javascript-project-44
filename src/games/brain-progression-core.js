@@ -1,4 +1,4 @@
-import { getRandomInt, greetingUserName, errorReport, congrats, questionAndAnswer } from "../index.js";
+import { getRandomInt, greetingUserName, errorReport, congrats, questionAndAnswer, correctReport } from "../index.js";
 
 const currentElementOfProgression = (start, index, step) => start + index * step;
 
@@ -31,7 +31,7 @@ const addProgression = () => {
   userAnswer = questionAndAnswer(progression.join(" "))
 
   if (userAnswer === hiddenInteger.toString()) {
-    console.log("Correct!");
+    correctReport();
     return true;
   } else {
     return console.log(
