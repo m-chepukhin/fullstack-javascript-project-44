@@ -29,7 +29,7 @@ const checkPrimeNumber = (integer) => {
 };
 
 const isPrimeNumber = () => {
-  const randomNumber = getRandomInt(99);
+  const randomNumber = getRandomInt(1, 100);
 
   console.log(`Question: ${randomNumber}`);
 

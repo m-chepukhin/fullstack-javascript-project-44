@@ -5,8 +5,8 @@ const isGCDCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
   Number(userAnswer) === gcd(firstRandomInteger, secondRandomInteger);
 
 let userAnswer = "";
-let firstRandomInteger = getRandomInt(99);
-let secondRandomInteger = getRandomInt(99);
+let firstRandomInteger = getRandomInt(1, 100);
+let secondRandomInteger = getRandomInt(1, 100);
 let REPEAT_COUNT = 3;
 
 const gcd = (firstRandomInteger, secondRandomInteger) => {
@@ -28,8 +28,8 @@ const calculateGCD = () => {
   console.log("Find the greatest common divisor of given numbers.");
 
   userAnswer = "";
-  firstRandomInteger = getRandomInt(9);
-  secondRandomInteger = getRandomInt(9);
+  firstRandomInteger = getRandomInt(1, 100);
+  secondRandomInteger = getRandomInt(1, 100);
 
   const correctGCD = (firstRandomInteger, secondRandomInteger) =>
     gcd(firstRandomInteger, secondRandomInteger);
@@ -42,8 +42,8 @@ const calculateGCD = () => {
 
     if (isGCDCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
       console.log("Correct!");
-      firstRandomInteger = getRandomInt(9);
-      secondRandomInteger = getRandomInt(9);
+      firstRandomInteger = getRandomInt(1, 100);
+      secondRandomInteger = getRandomInt(1, 100);
     } else {
       console.log(
         `'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctGCD(firstRandomInteger, secondRandomInteger)}'.`,

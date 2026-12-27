@@ -12,8 +12,8 @@ const isMultiplicationCorrect = (userAnswer, firstRandomInteger, secondRandomInt
 
 const calculateSum = () => {
   let userAnswer = "";
-  let firstRandomInteger = getRandomInt(9);
-  let secondRandomInteger = getRandomInt(9);
+  let firstRandomInteger = getRandomInt(1, 100);
+  let secondRandomInteger = getRandomInt(1, 100);
 
   const correctSum = (firstRandomInteger, secondRandomInteger) => {
     return firstRandomInteger + secondRandomInteger;
@@ -34,8 +34,8 @@ const calculateSum = () => {
 
 const calculateSubstraction = () => {
   let userAnswer = "";
-  let firstRandomInteger = getRandomInt(9);
-  let secondRandomInteger = getRandomInt(9);
+  let firstRandomInteger = getRandomInt(1, 100);
+  let secondRandomInteger = getRandomInt(1, 100);
 
   const correctSubstraction = (firstRandomInteger, secondRandomInteger) => {
     return firstRandomInteger - secondRandomInteger;
@@ -56,8 +56,8 @@ const calculateSubstraction = () => {
 
 const calculateMultiplication = () => {
   let userAnswer = "";
-  let firstRandomInteger = getRandomInt(9);
-  let secondRandomInteger = getRandomInt(9);
+  let firstRandomInteger = getRandomInt(1, 100);
+  let secondRandomInteger = getRandomInt(1, 100);
 
   const correctMultiplication = (firstRandomInteger, secondRandomInteger) => {
     return firstRandomInteger * secondRandomInteger;

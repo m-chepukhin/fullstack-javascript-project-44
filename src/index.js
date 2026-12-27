@@ -1,11 +1,8 @@
 import readline from "readline-sync";
 
-const getRandomInt = (max = 99) => {
-  return Math.floor(Math.random() * max);
-};
-
-function getRandomArbitrary(min = 5, max = 11) {
-  return Math.floor(Math.random() * (max - min) + min);
+const getRandomInt = (min = 0, max = 100) => {
+  let rand = min + Math.random() * (max + 1 - min);
+  return Math.floor(rand);
 }
 
 const askUser = () => {
@@ -13,4 +10,4 @@ const askUser = () => {
   return answer;
 };
 
-export { getRandomInt, askUser, getRandomArbitrary };
+export { getRandomInt, askUser };

@@ -14,7 +14,7 @@ const isEven = () => {
   console.log('Answer "yes" if the number is even, otherwise answer "no".');
 
   for (let i = 0; i < REPEAT_COUNT; i += 1) {
-    const randomInteger = getRandomInt(99);
+    const randomInteger = getRandomInt(1, 100);
     console.log(`Question: ${randomInteger}`);
     const userAnswer = askUser();
 
