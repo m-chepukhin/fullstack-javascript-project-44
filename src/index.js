@@ -26,4 +26,10 @@ const congrats = (userName) => {
   console.log(`Congratulations, ${userName}!`);
 };
 
-export { getRandomInt, askUser, greetingUserName, errorReport, congrats };
+const questionAndAnswer = (question) => {
+console.log(`Question: ${question}`);
+const userAnswer = askUser();
+return userAnswer;
+};
+
+export { getRandomInt, askUser, greetingUserName, errorReport, congrats, questionAndAnswer };

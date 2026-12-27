@@ -1,4 +1,4 @@
-import { askUser, getRandomInt, greetingUserName, errorReport, congrats } from "../index.js";
+import { getRandomInt, greetingUserName, errorReport, congrats, questionAndAnswer } from "../index.js";
 
 const isGCDCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
   Number(userAnswer) === gcd(firstRandomInteger, secondRandomInteger);
@@ -35,8 +35,7 @@ const calculateGCD = () => {
   REPEAT_COUNT = 3;
 
   for (let i = 0; i < REPEAT_COUNT; i += 1) {
-    console.log(`Question: ${firstRandomInteger} ${secondRandomInteger}`);
-    userAnswer = askUser();
+  userAnswer = questionAndAnswer(`${firstRandomInteger} ${secondRandomInteger}`);
 
     if (isGCDCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
       console.log("Correct!");

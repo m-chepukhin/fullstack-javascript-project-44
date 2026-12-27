@@ -1,4 +1,10 @@
-import { askUser, getRandomInt, greetingUserName, errorReport, congrats } from "../index.js";
+import {
+  getRandomInt,
+  greetingUserName,
+  errorReport,
+  congrats,
+  questionAndAnswer
+} from "../index.js";
 
 const isSumCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
   Number(userAnswer) === firstRandomInteger + secondRandomInteger;
@@ -18,8 +24,7 @@ const calculateSum = () => {
     return firstRandomInteger + secondRandomInteger;
   };
 
-  console.log(`Question: ${firstRandomInteger} + ${secondRandomInteger}`);
-  userAnswer = askUser();
+  userAnswer = questionAndAnswer(`${firstRandomInteger} + ${secondRandomInteger}`);
 
   if (isSumCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
     console.log("Correct!");
@@ -40,8 +45,7 @@ const calculateSubstraction = () => {
     return firstRandomInteger - secondRandomInteger;
   };
 
-  console.log(`Question: ${firstRandomInteger} - ${secondRandomInteger}`);
-  userAnswer = askUser();
+  userAnswer = questionAndAnswer(`${firstRandomInteger} - ${secondRandomInteger}`);
 
   if (isSubstractionCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
     console.log("Correct!");
@@ -62,8 +66,7 @@ const calculateMultiplication = () => {
     return firstRandomInteger * secondRandomInteger;
   };
 
-  console.log(`Question: ${firstRandomInteger} * ${secondRandomInteger}`);
-  userAnswer = askUser();
+  userAnswer = questionAndAnswer(`${firstRandomInteger} * ${secondRandomInteger}`);
 
   if (isMultiplicationCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
     console.log("Correct!");

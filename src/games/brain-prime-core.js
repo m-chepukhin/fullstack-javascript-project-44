@@ -1,4 +1,4 @@
-import { askUser, getRandomInt, greetingUserName, errorReport, congrats } from "../index.js";
+import { getRandomInt, greetingUserName, errorReport, congrats, questionAndAnswer } from "../index.js";
 
 const isEven = (integer) => integer % 2 === 0;
 
@@ -30,9 +30,7 @@ const checkPrimeNumber = (integer) => {
 const isPrimeNumber = () => {
   const randomNumber = getRandomInt(1, 100);
 
-  console.log(`Question: ${randomNumber}`);
-
-  const userAnswer = askUser();
+  const userAnswer = questionAndAnswer(randomNumber)
 
   if (checkPrimeNumber(randomNumber) === userAnswer) {
     console.log("Correct!");

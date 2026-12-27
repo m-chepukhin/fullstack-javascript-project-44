@@ -1,4 +1,4 @@
-import { askUser, getRandomInt, greetingUserName, errorReport, congrats } from "../index.js";
+import { getRandomInt, greetingUserName, errorReport, congrats, questionAndAnswer } from "../index.js";
 
 const REPEAT_COUNT = 3; //количество вопросов в игре
 
@@ -13,8 +13,8 @@ const isEven = () => {
 
   for (let i = 0; i < REPEAT_COUNT; i += 1) {
     const randomInteger = getRandomInt(1, 100);
-    console.log(`Question: ${randomInteger}`);
-    const userAnswer = askUser();
+    
+    const userAnswer = questionAndAnswer(randomInteger);
 
     if (isRightAnswer(randomInteger, userAnswer)) {
       console.log("Correct!");
