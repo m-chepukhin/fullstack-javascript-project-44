@@ -18,4 +18,8 @@ const greetingUserName = (text = "Welcome to the Brain Games!", question) => {
   return userName;
 };
 
-export { getRandomInt, askUser, greetingUserName };
+const errorReport = (userName) => {
+  return console.log(`Let's try again, ${userName}!`);
+};
+
+export { getRandomInt, askUser, greetingUserName, errorReport };

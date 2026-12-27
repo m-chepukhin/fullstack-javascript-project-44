@@ -1,4 +1,4 @@
-import { askUser, getRandomInt, greetingUserName } from "../index.js";
+import { askUser, getRandomInt, greetingUserName, errorReport } from "../index.js";
 
 const currentElementOfProgression = (start, index, step) => start + index * step;
 
@@ -45,9 +45,9 @@ const addProgression = () => {
 const brainProgression = () => {
   const userName = greetingUserName(undefined, "What number is missing in the progression?");
 
-  if (!addProgression()) return console.log(`Let's try again, ${userName}!`);
-  if (!addProgression()) return console.log(`Let's try again, ${userName}!`);
-  if (!addProgression()) return console.log(`Let's try again, ${userName}!`);
+  if (!addProgression()) return errorReport(userName);
+  if (!addProgression()) return errorReport(userName);
+  if (!addProgression()) return errorReport(userName);
 
   console.log(`Congratulations, ${userName}!`);
 };

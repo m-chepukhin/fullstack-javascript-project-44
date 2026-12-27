@@ -1,4 +1,4 @@
-import { askUser, getRandomInt, greetingUserName } from "../index.js";
+import { askUser, getRandomInt, greetingUserName, errorReport } from "../index.js";
 
 const isSumCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
   Number(userAnswer) === firstRandomInteger + secondRandomInteger;
@@ -78,9 +78,9 @@ const calculateMultiplication = () => {
 const brainCalc = () => {
   const userName = greetingUserName(undefined, "What is the result of the expression?");
 
-  if (!calculateSum()) return console.log(`Let's try again, ${userName}!`);
-  if (!calculateSubstraction()) return console.log(`Let's try again, ${userName}!`);
-  if (!calculateMultiplication()) return console.log(`Let's try again, ${userName}!`);
+  if (!calculateSum()) return errorReport(userName);
+  if (!calculateSubstraction()) return errorReport(userName);
+  if (!calculateMultiplication()) return errorReport(userName);
 
   console.log(`Congratulations, ${userName}!`);
 };

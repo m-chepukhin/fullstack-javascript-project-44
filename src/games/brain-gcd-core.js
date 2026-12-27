@@ -1,4 +1,4 @@
-import { askUser, getRandomInt, greetingUserName } from "../index.js";
+import { askUser, getRandomInt, greetingUserName, errorReport } from "../index.js";
 
 const isGCDCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
   Number(userAnswer) === gcd(firstRandomInteger, secondRandomInteger);
@@ -43,8 +43,7 @@ const calculateGCD = () => {
       console.log(
         `'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctGCD(firstRandomInteger, secondRandomInteger)}'.`,
       );
-      console.log(`Let's try again, ${userName}!`);
-      return;
+      return errorReport(userName);
     }
   }
   console.log(`Congratulations, ${userName}!`);
