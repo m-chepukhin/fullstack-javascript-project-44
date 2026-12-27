@@ -19,7 +19,11 @@ const greetingUserName = (text = "Welcome to the Brain Games!", question) => {
 };
 
 const errorReport = (userName) => {
-  return console.log(`Let's try again, ${userName}!`);
+  console.log(`Let's try again, ${userName}!`);
 };
 
-export { getRandomInt, askUser, greetingUserName, errorReport };
+const congrats = (userName) => {
+  console.log(`Congratulations, ${userName}!`);
+};
+
+export { getRandomInt, askUser, greetingUserName, errorReport, congrats };

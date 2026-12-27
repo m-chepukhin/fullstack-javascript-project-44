@@ -1,4 +1,4 @@
-import { askUser, getRandomInt, greetingUserName, errorReport } from "../index.js";
+import { askUser, getRandomInt, greetingUserName, errorReport, congrats } from "../index.js";
 
 const isEven = (integer) => integer % 2 === 0;
 
@@ -45,12 +45,15 @@ const isPrimeNumber = () => {
 };
 
 const brainPrime = () => {
-  const userName = greetingUserName(undefined, 'Answer "yes" if given number is prime. Otherwise answer "no".');
+  const userName = greetingUserName(
+    undefined,
+    'Answer "yes" if given number is prime. Otherwise answer "no".',
+  );
 
   if (!isPrimeNumber()) return errorReport(userName);
   if (!isPrimeNumber()) return errorReport(userName);
   if (!isPrimeNumber()) return errorReport(userName);
-  console.log(`Congratulations, ${userName}!`);
+  congrats(userName);
 };
 
 export { brainPrime };

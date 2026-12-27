@@ -1,4 +1,4 @@
-import { askUser, getRandomInt, greetingUserName, errorReport } from "../index.js";
+import { askUser, getRandomInt, greetingUserName, errorReport, congrats } from "../index.js";
 
 const isGCDCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
   Number(userAnswer) === gcd(firstRandomInteger, secondRandomInteger);
@@ -20,7 +20,10 @@ const gcd = (firstRandomInteger, secondRandomInteger) => {
 };
 
 const calculateGCD = () => {
-  const userName = greetingUserName(undefined, "Find the greatest common divisor of given numbers.");
+  const userName = greetingUserName(
+    undefined,
+    "Find the greatest common divisor of given numbers.",
+  );
 
   userAnswer = "";
   firstRandomInteger = getRandomInt(1, 100);
@@ -46,7 +49,7 @@ const calculateGCD = () => {
       return errorReport(userName);
     }
   }
-  console.log(`Congratulations, ${userName}!`);
+  congrats(userName);
 };
 
 export { calculateGCD };

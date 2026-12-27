@@ -1,4 +1,4 @@
-import { askUser, getRandomInt, greetingUserName, errorReport } from "../index.js";
+import { askUser, getRandomInt, greetingUserName, errorReport, congrats } from "../index.js";
 
 const REPEAT_COUNT = 3; //количество вопросов в игре
 
@@ -26,7 +26,7 @@ const isEven = () => {
     }
   }
 
-  console.log(`Congratulations, ${userName}!`);
+  congrats(userName);
 };
 
 export { isEven };

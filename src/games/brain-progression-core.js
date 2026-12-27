@@ -1,4 +1,4 @@
-import { askUser, getRandomInt, greetingUserName, errorReport } from "../index.js";
+import { askUser, getRandomInt, greetingUserName, errorReport, congrats } from "../index.js";
 
 const currentElementOfProgression = (start, index, step) => start + index * step;
 
@@ -49,7 +49,7 @@ const brainProgression = () => {
   if (!addProgression()) return errorReport(userName);
   if (!addProgression()) return errorReport(userName);
 
-  console.log(`Congratulations, ${userName}!`);
+  congrats(userName);
 };
 
 export { brainProgression };
