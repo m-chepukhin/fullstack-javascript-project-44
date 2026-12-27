@@ -1,5 +1,4 @@
-import { askUser, getRandomInt } from "../index.js";
-import { askUserName } from "../cli.js";
+import { askUser, getRandomInt, greetingUserName } from "../index.js";
 
 const isSumCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
   Number(userAnswer) === firstRandomInteger + secondRandomInteger;
@@ -77,11 +76,7 @@ const calculateMultiplication = () => {
 };
 
 const brainCalc = () => {
-  console.log("Welcome to the Brain Games!");
-
-  const userName = askUserName();
-
-  console.log("What is the result of the expression?");
+  const userName = greetingUserName(undefined, "What is the result of the expression?");
 
   if (!calculateSum()) return console.log(`Let's try again, ${userName}!`);
   if (!calculateSubstraction()) return console.log(`Let's try again, ${userName}!`);

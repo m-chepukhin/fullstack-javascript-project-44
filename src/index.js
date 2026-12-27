@@ -1,13 +1,21 @@
 import readline from "readline-sync";
+import { askUserName } from "../src/cli.js";
 
 const getRandomInt = (min = 0, max = 100) => {
   let rand = min + Math.random() * (max + 1 - min);
   return Math.floor(rand);
-}
+};
 
 const askUser = () => {
   const answer = readline.question("Your answer: ");
   return answer;
 };
 
-export { getRandomInt, askUser };
+const greetingUserName = (text = "Welcome to the Brain Games!", question) => {
+  console.log(`${text}`);
+  const userName = askUserName();
+  console.log(`${question}`);
+  return userName;
+};
+
+export { getRandomInt, askUser, greetingUserName };

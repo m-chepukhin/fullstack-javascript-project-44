@@ -1,12 +1,11 @@
-import { askUser, getRandomInt } from "../index.js";
-import { askUserName } from "../cli.js";
+import { askUser, getRandomInt, greetingUserName } from "../index.js";
 
 const currentElementOfProgression = (start, index, step) => start + index * step;
 
 const makeProgression = () => {
   let REPEAT_COUNT_PROGRESSION = getRandomInt(5, 9);
   const firstIntegerOfProgression = getRandomInt(1, 100);
-  const stepOfProgression = getRandomInt(1,20);
+  const stepOfProgression = getRandomInt(1, 20);
   let index = 0;
   const resultProgression = [];
   resultProgression.push(
@@ -44,11 +43,7 @@ const addProgression = () => {
 };
 
 const brainProgression = () => {
-  console.log("Welcome to the Brain Games!");
-
-  const userName = askUserName();
-
-  console.log("What number is missing in the progression?");
+  const userName = greetingUserName(undefined, "What number is missing in the progression?");
 
   if (!addProgression()) return console.log(`Let's try again, ${userName}!`);
   if (!addProgression()) return console.log(`Let's try again, ${userName}!`);
