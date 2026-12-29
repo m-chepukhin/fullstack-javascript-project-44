@@ -10,6 +10,13 @@
             "name": "Run Current File",
             "request": "launch",
             "program": "${workspaceFolder}/src/games/brain-calc-core.js"
+        },
+        {
+            "console": "integratedTerminal",
+            "type": "node",
+            "name": "Run Temp File",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/index-temp.js"
         }
     ]
 }

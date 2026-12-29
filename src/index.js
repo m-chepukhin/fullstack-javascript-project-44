@@ -36,4 +36,13 @@ const questionAndAnswer = (question) => {
   return userAnswer;
 };
 
+const initiateGame = (rules, roundFunction) => {
+greetingUserName(text, rules);
+const [question, correctAnswer] = makeRound();
+const userAnswer = questionAndAnswer(question);
+if (userAnswer === correctAnswer) {
+  
+}
+};
+
 export { getRandomInt, askUser, greetingUserName, errorReport, congrats, questionAndAnswer, correctReport };

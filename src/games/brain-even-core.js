@@ -1,9 +1,22 @@
-import { getRandomInt, greetingUserName, errorReport, congrats, questionAndAnswer, correctReport } from "../index.js";
+import {
+  getRandomInt,
+  greetingUserName,
+  errorReport,
+  congrats,
+  questionAndAnswer,
+  correctReport,
+} from "../index.js";
 
 const REPEAT_COUNT = 3; //количество вопросов в игре
 
 const isEvenRandomInteger = (integer) => (integer % 2 === 0 ? "yes" : "no");
 const isRightAnswer = (integer, userAnswer) => isEvenRandomInteger(integer) === userAnswer;
+
+const makeEvenRound = () => {
+  const randomInteger = getRandomInt(1, 100);
+  const rightAnswer = isEvenRandomInteger(randomInteger);
+  return [randomInteger, rightAnswer];
+};
 
 const isEven = () => {
   const userName = greetingUserName(
@@ -13,7 +26,7 @@ const isEven = () => {
 
   for (let i = 0; i < REPEAT_COUNT; i += 1) {
     const randomInteger = getRandomInt(1, 100);
-    
+
     const userAnswer = questionAndAnswer(randomInteger);
 
     if (isRightAnswer(randomInteger, userAnswer)) {
@@ -30,3 +43,4 @@ const isEven = () => {
 };
 
 export { isEven };
+console.log(makeEvenRound());
