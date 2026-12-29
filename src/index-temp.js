@@ -37,7 +37,6 @@ const GCD_GAME_DESCRIPTION = "Find the greatest common divisor of given numbers.
 const GCDGameCore = () => {
   const firstRandomInteger = getRandomInt(1, 100);
   const secondRandomInteger = getRandomInt(1, 100);
-  
 
   const rightAnswer = (firstRandomInteger, secondRandomInteger) => {
     let firstInteger = firstRandomInteger;
@@ -49,36 +48,77 @@ const GCDGameCore = () => {
     }
     return firstInteger;
   };
-  return [[firstRandomInteger, secondRandomInteger], String(rightAnswer(firstRandomInteger, secondRandomInteger))];
+  const finalQuestion = [firstRandomInteger, secondRandomInteger];
+  return [finalQuestion.join(" "), String(rightAnswer(firstRandomInteger, secondRandomInteger))];
 };
 const CALC_GAME_DESCRIPTION = "What is the result of the expression?";
 const calcGameCore = () => {
   const firstRandomInteger = getRandomInt(1, 100);
   const secondRandomInteger = getRandomInt(1, 100);
-  const operators = ['+', '-', '*']; 
-  const operator = operators[getRandomInt(0, 2)]
+  const operators = ["+", "-", "*"];
+  const operator = operators[getRandomInt(0, operators.length - 1)];
   const rightAnswer = (firstRandomInteger, secondRandomInteger, operator) => {
     let result = 0;
     switch (operator) {
-      case '+':
+      case "+":
         result = firstRandomInteger + secondRandomInteger;
         break;
-      case '-':
+      case "-":
         result = firstRandomInteger - secondRandomInteger;
         break;
-      case '*':
+      case "*":
         result = firstRandomInteger * secondRandomInteger;
         break;
       default:
-        console.log('Неверный знак');
-    };
+        throw new Error("Неверный знак");
+    }
     return result;
   };
   const finalQuestion = [firstRandomInteger, operator, secondRandomInteger];
 
-return [finalQuestion.join(' '), String(rightAnswer(firstRandomInteger, secondRandomInteger, operator))];
+  return [
+    finalQuestion.join(" "),
+    String(rightAnswer(firstRandomInteger, secondRandomInteger, operator)),
+  ];
+};
+
+const PROGRESSION_GAME_DESCRIPTION = "What number is missing in the progression?";
+const progressionGameCore = () => {
+  const currentElementOfProgression = (start, index, step) => start + index * step;
+
+  const makeProgression = () => {
+    let REPEAT_COUNT_PROGRESSION = getRandomInt(5, 9);
+    const firstIntegerOfProgression = getRandomInt(1, 100);
+    const stepOfProgression = getRandomInt(1, 20);
+    let index = 0;
+    const resultProgression = [];
+    resultProgression.push(
+      `${currentElementOfProgression(firstIntegerOfProgression, index, stepOfProgression)}`,
+    );
+
+    for (index = 1; index <= REPEAT_COUNT_PROGRESSION; index += 1) {
+      resultProgression.push(
+        `${currentElementOfProgression(firstIntegerOfProgression, index, stepOfProgression)}`,
+      );
+    }
+    return resultProgression;
+  };
+
+  const hideNumberInProgression = () => {
+    const progression = makeProgression();
+    const randomIndex = getRandomInt(0, progression.length - 1);
+    const hiddenInteger = progression[randomIndex];
+    progression[randomIndex] = "..";
+    return [progression, hiddenInteger];
+  };
+  const finalProgression = hideNumberInProgression();
+  const question = finalProgression[0];
+  const rightAnswer = finalProgression[1];
+
+  return [question.join(" "), rightAnswer];
 };
 
 // template(IS_EVEN_GAME_DESCRIPTION, evenGameCore);
 // template(GCD_GAME_DESCRIPTION, GCDGameCore);
-template(CALC_GAME_DESCRIPTION, calcGameCore);
+// template(CALC_GAME_DESCRIPTION, calcGameCore);
+template(PROGRESSION_GAME_DESCRIPTION, progressionGameCore);
