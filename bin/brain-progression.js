@@ -1,4 +1,8 @@
 #!/usr/bin/env node
-import { brainProgression } from "../src/games/brain-progression-core.js";
+import {
+  PROGRESSION_GAME_DESCRIPTION,
+  progressionGameCore,
+} from "../src/games/brain-progression-core.js";
+import { gameSource } from "../src/index.js";
 
-brainProgression();
+gameSource(PROGRESSION_GAME_DESCRIPTION, progressionGameCore);

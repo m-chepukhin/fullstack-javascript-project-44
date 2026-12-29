@@ -1,54 +1,22 @@
-import { getRandomInt, greetingUserName, errorReport, congrats, questionAndAnswer, correctReport } from "../index.js";
+import { getRandomInt } from "../index.js";
 
-const isGCDCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
-  Number(userAnswer) === gcd(firstRandomInteger, secondRandomInteger);
+const GCD_GAME_DESCRIPTION = "Find the greatest common divisor of given numbers.";
+const GCDGameCore = () => {
+  const firstRandomInteger = getRandomInt(1, 100);
+  const secondRandomInteger = getRandomInt(1, 100);
 
-let userAnswer = "";
-let firstRandomInteger = getRandomInt(1, 100);
-let secondRandomInteger = getRandomInt(1, 100);
-let REPEAT_COUNT = 3;
-
-const gcd = (firstRandomInteger, secondRandomInteger) => {
-  let firstInteger = Math.abs(firstRandomInteger);
-  let secondInteger = Math.abs(secondRandomInteger);
-  while (secondInteger !== 0) {
-    let temp = secondInteger;
-    secondInteger = firstInteger % secondInteger;
-    firstInteger = temp;
-  }
-  return firstInteger;
-};
-
-const calculateGCD = () => {
-  const userName = greetingUserName(
-    undefined,
-    "Find the greatest common divisor of given numbers.",
-  );
-
-  userAnswer = "";
-  firstRandomInteger = getRandomInt(1, 100);
-  secondRandomInteger = getRandomInt(1, 100);
-
-  const correctGCD = (firstRandomInteger, secondRandomInteger) =>
-    gcd(firstRandomInteger, secondRandomInteger);
-
-  REPEAT_COUNT = 3;
-
-  for (let i = 0; i < REPEAT_COUNT; i += 1) {
-  userAnswer = questionAndAnswer(`${firstRandomInteger} ${secondRandomInteger}`);
-
-    if (isGCDCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
-      correctReport();
-      firstRandomInteger = getRandomInt(1, 100);
-      secondRandomInteger = getRandomInt(1, 100);
-    } else {
-      console.log(
-        `'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctGCD(firstRandomInteger, secondRandomInteger)}'.`,
-      );
-      return errorReport(userName);
+  const rightAnswer = (firstRandomInteger, secondRandomInteger) => {
+    let firstInteger = firstRandomInteger;
+    let secondInteger = secondRandomInteger;
+    while (secondInteger !== 0) {
+      let temp = secondInteger;
+      secondInteger = firstInteger % secondInteger;
+      firstInteger = temp;
     }
-  }
-  congrats(userName);
+    return firstInteger;
+  };
+  const finalQuestion = [firstRandomInteger, secondRandomInteger];
+  return [finalQuestion.join(" "), String(rightAnswer(firstRandomInteger, secondRandomInteger))];
 };
 
-export { calculateGCD };
+export { GCD_GAME_DESCRIPTION, GCDGameCore };

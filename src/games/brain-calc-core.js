@@ -1,92 +1,34 @@
-import {
-  getRandomInt,
-  greetingUserName,
-  errorReport,
-  congrats,
-  questionAndAnswer,
-  correctReport
-} from "../index.js";
+import { gameSource, getRandomInt } from "../index.js";
 
-const isSumCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
-  Number(userAnswer) === firstRandomInteger + secondRandomInteger;
-
-const isSubstractionCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
-  Number(userAnswer) === firstRandomInteger - secondRandomInteger;
-
-const isMultiplicationCorrect = (userAnswer, firstRandomInteger, secondRandomInteger) =>
-  Number(userAnswer) === firstRandomInteger * secondRandomInteger;
-
-const calculateSum = () => {
-  let userAnswer = "";
-  let firstRandomInteger = getRandomInt(1, 100);
-  let secondRandomInteger = getRandomInt(1, 100);
-
-  const correctSum = (firstRandomInteger, secondRandomInteger) => {
-    return firstRandomInteger + secondRandomInteger;
+const CALC_GAME_DESCRIPTION = "What is the result of the expression?";
+const calcGameCore = () => {
+  const firstRandomInteger = getRandomInt(1, 100);
+  const secondRandomInteger = getRandomInt(1, 100);
+  const operators = ["+", "-", "*"];
+  const operator = operators[getRandomInt(0, operators.length - 1)];
+  const rightAnswer = (firstRandomInteger, secondRandomInteger, operator) => {
+    let result = 0;
+    switch (operator) {
+      case "+":
+        result = firstRandomInteger + secondRandomInteger;
+        break;
+      case "-":
+        result = firstRandomInteger - secondRandomInteger;
+        break;
+      case "*":
+        result = firstRandomInteger * secondRandomInteger;
+        break;
+      default:
+        throw new Error("Неверный знак");
+    }
+    return result;
   };
+  const finalQuestion = [firstRandomInteger, operator, secondRandomInteger];
 
-  userAnswer = questionAndAnswer(`${firstRandomInteger} + ${secondRandomInteger}`);
-
-  if (isSumCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
-    correctReport();
-    return true;
-  } else {
-    return console.log(
-      `'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctSum(firstRandomInteger, secondRandomInteger)}'.`,
-    );
-  }
+  return [
+    finalQuestion.join(" "),
+    String(rightAnswer(firstRandomInteger, secondRandomInteger, operator)),
+  ];
 };
 
-const calculateSubstraction = () => {
-  let userAnswer = "";
-  let firstRandomInteger = getRandomInt(1, 100);
-  let secondRandomInteger = getRandomInt(1, 100);
-
-  const correctSubstraction = (firstRandomInteger, secondRandomInteger) => {
-    return firstRandomInteger - secondRandomInteger;
-  };
-
-  userAnswer = questionAndAnswer(`${firstRandomInteger} - ${secondRandomInteger}`);
-
-  if (isSubstractionCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
-    correctReport();
-    return true;
-  } else {
-    return console.log(
-      `'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctSubstraction(firstRandomInteger, secondRandomInteger)}'.`,
-    );
-  }
-};
-
-const calculateMultiplication = () => {
-  let userAnswer = "";
-  let firstRandomInteger = getRandomInt(1, 100);
-  let secondRandomInteger = getRandomInt(1, 100);
-
-  const correctMultiplication = (firstRandomInteger, secondRandomInteger) => {
-    return firstRandomInteger * secondRandomInteger;
-  };
-
-  userAnswer = questionAndAnswer(`${firstRandomInteger} * ${secondRandomInteger}`);
-
-  if (isMultiplicationCorrect(userAnswer, firstRandomInteger, secondRandomInteger)) {
-    correctReport();
-    return true;
-  } else {
-    return console.log(
-      `'${userAnswer}' is the wrong answer ;(. The correct answer was '${correctMultiplication(firstRandomInteger, secondRandomInteger)}'.`,
-    );
-  }
-};
-
-const brainCalc = () => {
-  const userName = greetingUserName(undefined, "What is the result of the expression?");
-
-  if (!calculateSum()) return errorReport(userName);
-  if (!calculateSubstraction()) return errorReport(userName);
-  if (!calculateMultiplication()) return errorReport(userName);
-
-  congrats(userName);
-};
-
-export { brainCalc };
+export { gameSource, CALC_GAME_DESCRIPTION, calcGameCore };

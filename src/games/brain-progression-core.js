@@ -1,53 +1,40 @@
-import { getRandomInt, greetingUserName, errorReport, congrats, questionAndAnswer, correctReport } from "../index.js";
+import { getRandomInt } from "../index.js";
 
-const currentElementOfProgression = (start, index, step) => start + index * step;
+const PROGRESSION_GAME_DESCRIPTION = "What number is missing in the progression?";
 
-const makeProgression = () => {
-  let REPEAT_COUNT_PROGRESSION = getRandomInt(5, 9);
-  const firstIntegerOfProgression = getRandomInt(1, 100);
-  const stepOfProgression = getRandomInt(1, 20);
-  let index = 0;
-  const resultProgression = [];
-  resultProgression.push(
-    `${currentElementOfProgression(firstIntegerOfProgression, index, stepOfProgression)}`,
-  );
+const progressionGameCore = () => {
+  const currentElementOfProgression = (start, index, step) => start + index * step;
 
-  for (index = 1; index <= REPEAT_COUNT_PROGRESSION; index += 1) {
+  const makeProgression = () => {
+    let REPEAT_COUNT_PROGRESSION = getRandomInt(5, 9);
+    const firstIntegerOfProgression = getRandomInt(1, 100);
+    const stepOfProgression = getRandomInt(1, 20);
+    let index = 0;
+    const resultProgression = [];
     resultProgression.push(
       `${currentElementOfProgression(firstIntegerOfProgression, index, stepOfProgression)}`,
     );
-  }
-  return resultProgression;
+
+    for (index = 1; index <= REPEAT_COUNT_PROGRESSION; index += 1) {
+      resultProgression.push(
+        `${currentElementOfProgression(firstIntegerOfProgression, index, stepOfProgression)}`,
+      );
+    }
+    return resultProgression;
+  };
+
+  const hideNumberInProgression = () => {
+    const progression = makeProgression();
+    const randomIndex = getRandomInt(0, progression.length - 1);
+    const hiddenInteger = progression[randomIndex];
+    progression[randomIndex] = "..";
+    return [progression, hiddenInteger];
+  };
+  const finalProgression = hideNumberInProgression();
+  const question = finalProgression[0];
+  const rightAnswer = finalProgression[1];
+
+  return [question.join(" "), rightAnswer];
 };
 
-const addProgression = () => {
-  let userAnswer = "";
-
-  const progression = makeProgression();
-  const randomIndex = getRandomInt(0, progression.length - 1);
-  const hiddenInteger = progression[randomIndex];
-  progression[randomIndex] = "..";
-
-  userAnswer = questionAndAnswer(progression.join(" "))
-
-  if (userAnswer === hiddenInteger.toString()) {
-    correctReport();
-    return true;
-  } else {
-    return console.log(
-      `'${userAnswer}' is the wrong answer ;(. The correct answer was '${hiddenInteger.toString()}'.`,
-    );
-  }
-};
-
-const brainProgression = () => {
-  const userName = greetingUserName(undefined, "What number is missing in the progression?");
-
-  if (!addProgression()) return errorReport(userName);
-  if (!addProgression()) return errorReport(userName);
-  if (!addProgression()) return errorReport(userName);
-
-  congrats(userName);
-};
-
-export { brainProgression };
+export { PROGRESSION_GAME_DESCRIPTION, progressionGameCore };

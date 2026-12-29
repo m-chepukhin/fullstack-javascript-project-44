@@ -1,5 +1,4 @@
 import readline from "readline-sync";
-import { askUserName } from "../src/cli.js";
 
 const getRandomInt = (min = 0, max = 100) => {
   let rand = min + Math.random() * (max + 1 - min);
@@ -11,38 +10,29 @@ const askUser = () => {
   return answer;
 };
 
-const greetingUserName = (text = "Welcome to the Brain Games!", question) => {
-  console.log(`${text}`);
-  const userName = askUserName();
-  console.log(`${question}`);
-  return userName;
-};
+const gameSource = (descriptionOfTheGame, gameCore) => {
+  console.log("Welcome to the Brain Games!");
+  const userName = readline.question("May I have your name? ");
+  console.log(`Hello, ${userName}!`);
+  console.log(descriptionOfTheGame);
+  const REPEAT_COUNT = 3;
 
-const errorReport = (userName) => {
-  console.log(`Let's try again, ${userName}!`);
-};
-
-const correctReport = () => {
-  console.log("Correct!");
-};
-
-const congrats = (userName) => {
+  for (let i = 0; i < REPEAT_COUNT; i += 1) {
+    const pair = gameCore();
+    const question = pair[0];
+    const rightAnswer = pair[1];
+    console.log(`Question: ${question}`);
+    const userAnswer = askUser();
+    if (userAnswer === rightAnswer) {
+      console.log("Correct!");
+    } else {
+      console.log(
+        `'${userAnswer}' is the wrong answer ;(. The correct answer was '${rightAnswer}'.\nLet's try again, ${userName}!`,
+      );
+      return;
+    }
+  }
   console.log(`Congratulations, ${userName}!`);
 };
 
-const questionAndAnswer = (question) => {
-  console.log(`Question: ${question}`);
-  const userAnswer = askUser();
-  return userAnswer;
-};
-
-const initiateGame = (rules, roundFunction) => {
-greetingUserName(text, rules);
-const [question, correctAnswer] = makeRound();
-const userAnswer = questionAndAnswer(question);
-if (userAnswer === correctAnswer) {
-  
-}
-};
-
-export { getRandomInt, askUser, greetingUserName, errorReport, congrats, questionAndAnswer, correctReport };
+export { gameSource, getRandomInt };

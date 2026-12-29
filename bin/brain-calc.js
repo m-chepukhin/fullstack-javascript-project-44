@@ -1,4 +1,4 @@
 #!/usr/bin/env node
-import { brainCalc } from "../src/games/brain-calc-core.js";
+import { gameSource, CALC_GAME_DESCRIPTION, calcGameCore } from "../src/games/brain-calc-core.js";
 
-brainCalc();
+gameSource(CALC_GAME_DESCRIPTION, calcGameCore);

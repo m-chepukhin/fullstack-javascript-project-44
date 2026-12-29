@@ -1,4 +1,5 @@
 #!/usr/bin/env node
-import { brainPrime } from "../src/games/brain-prime-core.js";
+import { PRIME_GAME_DESCRIPTION, primeGameCore } from "../src/games/brain-prime-core.js";
+import { gameSource } from "../src/index.js";
 
-brainPrime();
+gameSource(PRIME_GAME_DESCRIPTION, primeGameCore);
