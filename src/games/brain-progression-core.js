@@ -13,7 +13,7 @@ const progressionGameCore = () => {
 
     for (let index = 0; index < progressionLength; index += 1) {
       resultProgression.push(
-        currentElementOfProgression(firstIntegerOfProgression, index, stepOfProgression)
+        currentElementOfProgression(firstIntegerOfProgression, index, stepOfProgression),
       );
     }
     return resultProgression;
